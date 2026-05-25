@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1><i class="fas fa-music"></i> Live Events</h1>
+        <p>Discover upcoming concerts and music festivals near you</p>
+    </header>
+    <div class="filters-bar" id="filters-bar">
+        <div class="filter-group">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="rock">🎸 Rock</button>
+            <button class="filter-btn" data-category="jazz">🎷 Jazz</button>
+            <button class="filter-btn" data-category="electronic">🎧 Electronic</button>
+            <button class="filter-btn" data-category="pop">🎤 Pop</button>
+            <button class="filter-btn" data-category="classical">🎻 Classical</button>
+        </div>
+        <div class="date-filter">
+            <select id="date-filter">
+                <option value="all">All Dates</option>
+                <option value="this-week">This Week</option>
+                <option value="this-month">This Month</option>
+                <option value="next-month">Next Month</option>
+            </select>
+        </div>
+    </div>
+    <main class="events-grid" id="events-grid"></main>
+    <!-- Detail Modal -->
+    <div class="event-modal" id="event-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content" id="modal-content"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

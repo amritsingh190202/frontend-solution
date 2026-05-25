@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="cart-layout">
+        <main class="cart-items-section">
+            <div class="section-header">
+                <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+                <span class="item-count" id="item-count">3 items</span>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="empty-cart" id="empty-cart" style="display:none">
+                <i class="fas fa-shopping-bag"></i>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added any items yet.</p>
+                <button class="continue-btn" onclick="location.reload()">Continue Shopping</button>
+            </div>
+        </main>
+        <aside class="order-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-details">
+                <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+                <div class="summary-row"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+            </div>
+            <div class="promo-code">
+                <input type="text" placeholder="Promo code" id="promo-input">
+                <button class="promo-btn" id="promo-btn">Apply</button>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+            <div class="trust-badges">
+                <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+                <span><i class="fas fa-undo"></i> Free Returns</span>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

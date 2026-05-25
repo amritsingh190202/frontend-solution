@@ -1,0 +1,49 @@
+:root{--bg:#faf7f2;--bg-card:#fff;--bg-sidebar:#fff;--text:#1a1a2e;--text-sec:#6b6b80;--text-muted:#9898a8;--accent:#e07c4c;--accent-light:rgba(224,124,76,0.1);--available:#4ade80;--pending:#f59e0b;--adopted:#9898b0;--border:rgba(0,0,0,0.06);--shadow:0 2px 12px rgba(0,0,0,0.06);--radius:14px;--tr:all .3s cubic-bezier(.4,0,.2,1);--font:'Inter',sans-serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:0}
+.page-header{text-align:center;padding:48px 20px 32px;background:linear-gradient(135deg,#fff5ee,#ffecd2)}
+.page-header h1{font-size:2rem;font-weight:800;margin-bottom:8px}
+.page-header p{color:var(--text-sec);font-size:0.95rem}
+.adoption-layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1200px;margin:0 auto;padding:32px 24px}
+/* Sidebar */
+.filter-sidebar{background:var(--bg-sidebar);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:sticky;top:20px;height:fit-content;box-shadow:var(--shadow)}
+.filter-section{margin-bottom:24px}
+.filter-section h3{font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:12px}
+.filter-checkbox{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:0.9rem;color:var(--text-sec);transition:var(--tr);margin-bottom:4px}
+.filter-checkbox:hover{background:rgba(0,0,0,0.03)}
+.filter-checkbox input{display:none}
+.custom-check{width:20px;height:20px;border:2px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:var(--tr);flex-shrink:0}
+.filter-checkbox input:checked~.custom-check{background:var(--accent);border-color:var(--accent)}
+.filter-checkbox input:checked~.custom-check::after{content:'✓';color:#fff;font-size:0.7rem;font-weight:bold}
+.reset-filters-btn{width:100%;padding:10px;background:var(--accent-light);color:var(--accent);border:1px solid rgba(224,124,76,0.2);border-radius:10px;font-family:var(--font);font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--tr)}
+.reset-filters-btn:hover{background:var(--accent);color:#fff}
+/* Results */
+.results-bar{margin-bottom:16px;font-size:0.9rem;color:var(--text-sec)}
+.results-bar strong{color:var(--text);font-weight:600}
+/* Pet Grid */
+.pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.pet-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--tr);animation:fadeIn .5s ease both;cursor:pointer}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pet-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.pet-image-wrapper{position:relative;height:220px;overflow:hidden}
+.pet-image-wrapper img{width:100%;height:100%;object-fit:cover;transition:var(--tr)}
+.pet-card:hover .pet-image-wrapper img{transform:scale(1.05)}
+.pet-status{position:absolute;top:12px;right:12px;padding:4px 12px;border-radius:10px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.pet-status.available{background:rgba(74,222,128,0.9);color:#065f46}
+.pet-status.pending{background:rgba(245,158,11,0.9);color:#78350f}
+.pet-status.adopted{background:rgba(152,152,176,0.9);color:#fff}
+.pet-love{position:absolute;top:12px;left:12px;width:36px;height:36px;background:rgba(255,255,255,0.9);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);font-size:0.9rem;color:var(--text-muted)}
+.pet-love:hover,.pet-love.liked{color:#ef4444}
+.pet-love.liked{background:#fff}
+.pet-body{padding:18px}
+.pet-body h3{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.pet-breed{font-size:0.8rem;color:var(--text-muted);margin-bottom:12px}
+.pet-meta{display:flex;gap:12px;flex-wrap:wrap}
+.pet-meta-item{display:flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-sec);background:rgba(0,0,0,0.03);padding:4px 10px;border-radius:8px}
+.pet-meta-item i{font-size:0.7rem;color:var(--accent)}
+/* Empty State */
+.empty-state{text-align:center;padding:80px 20px}
+.empty-state i{font-size:3rem;color:var(--text-muted);margin-bottom:16px}
+.empty-state h2{font-size:1.3rem;margin-bottom:8px}
+.empty-state p{color:var(--text-sec);margin-bottom:20px}
+@media(max-width:768px){.adoption-layout{grid-template-columns:1fr}.filter-sidebar{position:static}}

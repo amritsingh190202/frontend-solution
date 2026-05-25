@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>🐾 Find Your New Best Friend</h1>
+        <p>Browse adorable pets looking for their forever home</p>
+    </header>
+    <div class="adoption-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filter-sidebar">
+            <div class="filter-section">
+                <h3>Species</h3>
+                <label class="filter-checkbox"><input type="checkbox" value="dog" class="species-filter" checked><span class="custom-check"></span>🐕 Dogs</label>
+                <label class="filter-checkbox"><input type="checkbox" value="cat" class="species-filter" checked><span class="custom-check"></span>🐈 Cats</label>
+                <label class="filter-checkbox"><input type="checkbox" value="bird" class="species-filter" checked><span class="custom-check"></span>🐦 Birds</label>
+                <label class="filter-checkbox"><input type="checkbox" value="rabbit" class="species-filter" checked><span class="custom-check"></span>🐰 Rabbits</label>
+            </div>
+            <div class="filter-section">
+                <h3>Age</h3>
+                <label class="filter-checkbox"><input type="checkbox" value="baby" class="age-filter" checked><span class="custom-check"></span>Baby (0-1 yr)</label>
+                <label class="filter-checkbox"><input type="checkbox" value="young" class="age-filter" checked><span class="custom-check"></span>Young (1-3 yrs)</label>
+                <label class="filter-checkbox"><input type="checkbox" value="adult" class="age-filter" checked><span class="custom-check"></span>Adult (3-7 yrs)</label>
+                <label class="filter-checkbox"><input type="checkbox" value="senior" class="age-filter" checked><span class="custom-check"></span>Senior (7+ yrs)</label>
+            </div>
+            <div class="filter-section">
+                <h3>Availability</h3>
+                <label class="filter-checkbox"><input type="checkbox" value="available" class="status-filter" checked><span class="custom-check"></span>Available</label>
+                <label class="filter-checkbox"><input type="checkbox" value="pending" class="status-filter" checked><span class="custom-check"></span>Pending</label>
+                <label class="filter-checkbox"><input type="checkbox" value="adopted" class="status-filter"><span class="custom-check"></span>Adopted</label>
+            </div>
+            <button class="reset-filters-btn" id="reset-filters">Reset Filters</button>
+        </aside>
+
+        <!-- Pet Grid -->
+        <main class="pet-grid-wrapper">
+            <div class="results-bar" id="results-bar"></div>
+            <div class="pet-grid" id="pet-grid"></div>
+            <div class="empty-state" id="empty-state" style="display:none">
+                <i class="fas fa-search"></i>
+                <h2>No pets found</h2>
+                <p>Try adjusting your filters to see more results</p>
+                <button class="reset-filters-btn" onclick="document.getElementById('reset-filters').click()">Reset Filters</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Responsive Photo Gallery with Masonry Grid and Lightbox">
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="gallery-header">
+        <h1>Photo Gallery</h1>
+        <p>Click any photo to view in full size. Use arrow keys to navigate.</p>
+    </header>
+
+    <main class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item" data-index="0"><img src="https://picsum.photos/400/500?random=1" alt="Photo 1" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="1"><img src="https://picsum.photos/400/300?random=2" alt="Photo 2" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="2"><img src="https://picsum.photos/400/600?random=3" alt="Photo 3" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="3"><img src="https://picsum.photos/400/350?random=4" alt="Photo 4" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="4"><img src="https://picsum.photos/400/450?random=5" alt="Photo 5" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="5"><img src="https://picsum.photos/400/380?random=6" alt="Photo 6" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="6"><img src="https://picsum.photos/400/520?random=7" alt="Photo 7" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="7"><img src="https://picsum.photos/400/300?random=8" alt="Photo 8" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="8"><img src="https://picsum.photos/400/420?random=9" alt="Photo 9" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="9"><img src="https://picsum.photos/400/550?random=10" alt="Photo 10" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="10"><img src="https://picsum.photos/400/340?random=11" alt="Photo 11" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+        <div class="gallery-item" data-index="11"><img src="https://picsum.photos/400/480?random=12" alt="Photo 12" loading="lazy"><div class="item-overlay"><i class="fas fa-expand"></i></div></div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image" id="lightbox-image">
+        </div>
+        <div class="lightbox-counter" id="lightbox-counter">1 / 12</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

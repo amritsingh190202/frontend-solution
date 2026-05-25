@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registration Form with inline validation and password strength meter">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="signup-layout">
+        <!-- Left: Branding -->
+        <div class="branding-section">
+            <div class="branding-content">
+                <div class="brand-logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>LaunchPad</span>
+                </div>
+                <h2>Start Your Journey</h2>
+                <p>Join thousands of creators building the next big thing. Get started in seconds.</p>
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i><span>Free forever plan</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i><span>No credit card required</span></div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i><span>Cancel anytime</span></div>
+                </div>
+            </div>
+            <div class="branding-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="form-section">
+            <div class="form-container">
+                <h1>Create Account</h1>
+                <p class="form-subtitle">Already have an account? <a href="#">Sign in</a></p>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <button class="social-btn google-btn" id="google-login">
+                        <i class="fab fa-google"></i><span>Google</span>
+                    </button>
+                    <button class="social-btn github-btn" id="github-login">
+                        <i class="fab fa-github"></i><span>GitHub</span>
+                    </button>
+                    <button class="social-btn twitter-btn" id="twitter-login">
+                        <i class="fab fa-twitter"></i><span>Twitter</span>
+                    </button>
+                </div>
+
+                <div class="divider"><span>or continue with email</span></div>
+
+                <form class="signup-form" id="signup-form" novalidate>
+                    <div class="form-group" id="group-fullname">
+                        <label for="fullname">Full Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="fullname" placeholder="John Doe" required minlength="2">
+                            <span class="input-status"></span>
+                        </div>
+                        <span class="field-error"></span>
+                    </div>
+
+                    <div class="form-group" id="group-email">
+                        <label for="signup-email">Email</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="signup-email" placeholder="john@example.com" required>
+                            <span class="input-status"></span>
+                        </div>
+                        <span class="field-error"></span>
+                    </div>
+
+                    <div class="form-group" id="group-password">
+                        <label for="signup-password">Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="signup-password" placeholder="Min. 8 characters" required minlength="8">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bars">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                            <span class="strength-text" id="strength-text">Password strength</span>
+                        </div>
+                        <span class="field-error"></span>
+                    </div>
+
+                    <div class="form-group" id="group-confirm">
+                        <label for="confirm-password">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="confirm-password" placeholder="Repeat password" required>
+                            <span class="input-status"></span>
+                        </div>
+                        <span class="field-error"></span>
+                    </div>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span class="checkmark"></span>
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-card">
+            <div class="success-check"><i class="fas fa-check"></i></div>
+            <h2>Welcome Aboard! 🎉</h2>
+            <p>Your account has been created successfully. Check your email for a verification link.</p>
+            <button class="success-btn" onclick="location.reload()">Get Started</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

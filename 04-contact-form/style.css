@@ -1,0 +1,387 @@
+:root {
+    --bg-primary: #0a0a14;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-input: rgba(255, 255, 255, 0.05);
+    --text-primary: #ffffff;
+    --text-secondary: #9898b0;
+    --text-muted: #5a5a72;
+    --accent: #6c63ff;
+    --accent-light: rgba(108, 99, 255, 0.15);
+    --success: #4ade80;
+    --success-light: rgba(74, 222, 128, 0.1);
+    --error: #ef4444;
+    --error-light: rgba(239, 68, 68, 0.1);
+    --border: rgba(255, 255, 255, 0.08);
+    --radius: 14px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font: 'Inter', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+}
+
+.container::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(108, 99, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 101, 132, 0.06) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(3deg) scale(1.05); }
+}
+
+/* ===== Card ===== */
+.contact-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Header ===== */
+.card-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.header-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-light);
+    border-radius: 18px;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.card-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== Form ===== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 44px 14px 44px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input:focus {
+    border-color: var(--accent);
+    background: rgba(108, 99, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+}
+
+.form-input:focus ~ .input-icon,
+.form-group:focus-within .input-icon {
+    color: var(--accent);
+}
+
+.form-group:focus-within .form-label {
+    color: var(--accent);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    padding-top: 14px;
+}
+
+.textarea-wrapper {
+    align-items: flex-start;
+}
+
+.textarea-wrapper .input-icon {
+    top: 16px;
+}
+
+.textarea-wrapper .validation-icon {
+    top: 16px;
+}
+
+/* ===== Validation Icons ===== */
+.validation-icon {
+    position: absolute;
+    right: 16px;
+    font-size: 1rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: var(--transition);
+}
+
+.success-icon { color: var(--success); }
+.error-icon { color: var(--error); }
+
+/* ===== Validation States ===== */
+.form-group.success .form-input {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.form-group.success .success-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.form-group.success .form-label {
+    color: var(--success);
+}
+
+.form-group.error .form-input {
+    border-color: var(--error);
+    background: var(--error-light);
+    animation: shake 0.4s ease;
+}
+
+.form-group.error .error-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.form-group.error .form-label {
+    color: var(--error);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* ===== Error Message ===== */
+.error-message {
+    font-size: 0.78rem;
+    color: var(--error);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.form-group.error .error-message {
+    opacity: 1;
+    max-height: 30px;
+}
+
+.textarea-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.char-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #6c63ff, #ff6584);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn .btn-loader {
+    display: none;
+}
+
+.submit-btn.loading .btn-text,
+.submit-btn.loading .btn-icon {
+    display: none;
+}
+
+.submit-btn.loading .btn-loader {
+    display: inline-block;
+}
+
+.submit-btn.loading {
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* ===== Success State ===== */
+.success-state {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+    animation: successFade 0.6s ease forwards;
+}
+
+@keyframes successFade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.success-state.show {
+    display: block;
+}
+
+.success-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--success-light);
+    border-radius: 50%;
+    font-size: 2.5rem;
+    color: var(--success);
+    animation: successPop 0.5s ease 0.2s both;
+}
+
+@keyframes successPop {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-state h2 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.success-state p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.reset-btn {
+    padding: 12px 28px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.reset-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .contact-card {
+        padding: 28px 20px;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profile Card Component - A modern glassmorphism profile card with social links">
+    <title>Profile Card Component</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="card-header">
+                <div class="avatar-wrapper">
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Profile Avatar" class="avatar" id="profile-avatar">
+                    <span class="status-indicator"></span>
+                </div>
+            </div>
+            <div class="card-body">
+                <h1 class="name" id="profile-name">Alexandra Chen</h1>
+                <p class="job-title" id="profile-title">Senior UI/UX Designer</p>
+                <p class="bio" id="profile-bio">Passionate about creating beautiful, intuitive digital experiences. 8+ years crafting interfaces that delight users and drive business results.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">248</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12.4K</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1.8K</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="social-links" id="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter" data-tooltip="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="GitHub" data-tooltip="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Dribbble" data-tooltip="Dribbble">
+                        <i class="fab fa-dribbble"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram" data-tooltip="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <button class="follow-btn" id="follow-btn">
+                    <span class="btn-text">Follow</span>
+                    <i class="fas fa-user-plus btn-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

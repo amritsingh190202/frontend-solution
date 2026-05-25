@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Detail Page - Premium sneaker product page with size selector and cart functionality">
+    <title>Product Detail Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <main class="product-page">
+        <section class="product-image-section" id="image-section">
+            <div class="image-badge">New Arrival</div>
+            <img src="https://picsum.photos/600/600" alt="Product Image" class="product-image" id="product-image">
+            <div class="image-thumbnails">
+                <div class="thumbnail active" data-img="https://picsum.photos/600/600?random=1"><img src="https://picsum.photos/100/100?random=1" alt="View 1"></div>
+                <div class="thumbnail" data-img="https://picsum.photos/600/600?random=2"><img src="https://picsum.photos/100/100?random=2" alt="View 2"></div>
+                <div class="thumbnail" data-img="https://picsum.photos/600/600?random=3"><img src="https://picsum.photos/100/100?random=3" alt="View 3"></div>
+            </div>
+        </section>
+
+        <section class="product-details-section">
+            <div class="product-category">Premium Footwear</div>
+            <h1 class="product-title" id="product-title">Ultra Boost X9 Runner</h1>
+            <div class="product-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="rating-text">4.5 (128 reviews)</span>
+            </div>
+
+            <div class="product-price" id="product-price">
+                <span class="current-price">$189.99</span>
+                <span class="original-price">$249.99</span>
+                <span class="discount-badge">-24%</span>
+            </div>
+
+            <p class="product-description">Experience unparalleled comfort with our latest Ultra Boost X9 Runner. Featuring responsive cushioning technology and a breathable knit upper that adapts to your foot's natural movement.</p>
+
+            <div class="size-selector">
+                <div class="selector-header">
+                    <span class="selector-label">Select Size</span>
+                    <a href="#" class="size-guide-link">Size Guide</a>
+                </div>
+                <div class="size-options" id="size-options">
+                    <button class="size-btn" data-size="6">6</button>
+                    <button class="size-btn" data-size="7">7</button>
+                    <button class="size-btn" data-size="8">8</button>
+                    <button class="size-btn active" data-size="9">9</button>
+                    <button class="size-btn" data-size="10">10</button>
+                    <button class="size-btn" data-size="11">11</button>
+                    <button class="size-btn disabled" data-size="12" disabled>12</button>
+                    <button class="size-btn" data-size="13">13</button>
+                </div>
+            </div>
+
+            <div class="color-selector">
+                <span class="selector-label">Color: <strong id="color-name">Midnight Black</strong></span>
+                <div class="color-options" id="color-options">
+                    <button class="color-btn active" data-color="Midnight Black" style="--swatch: #1a1a2e"></button>
+                    <button class="color-btn" data-color="Ocean Blue" style="--swatch: #3a86ff"></button>
+                    <button class="color-btn" data-color="Coral Pink" style="--swatch: #ff6584"></button>
+                    <button class="color-btn" data-color="Forest Green" style="--swatch: #2ec4b6"></button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="add-to-cart-btn" id="add-to-cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Add to Cart</span>
+                </button>
+                <button class="wishlist-btn" id="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-features">
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <span>Free Shipping</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo"></i>
+                    <span>30-Day Returns</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>2-Year Warranty</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-notification" id="cart-notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Added to cart successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

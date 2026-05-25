@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="generator-card">
+            <div class="card-glow"></div>
+            <h1><i class="fas fa-shield-alt"></i> Password Generator</h1>
+            <p class="subtitle">Generate strong, secure passwords instantly</p>
+            <div class="password-display" id="password-display">
+                <span class="password-text" id="password-text">Click Generate</span>
+                <button class="copy-btn" id="copy-btn" aria-label="Copy password">
+                    <i class="fas fa-copy"></i>
+                    <span class="copy-tooltip" id="copy-tooltip">Copied!</span>
+                </button>
+            </div>
+            <div class="strength-indicator" id="strength-indicator">
+                <div class="strength-bar-track">
+                    <div class="strength-bar-fill" id="strength-fill"></div>
+                </div>
+                <span class="strength-label" id="strength-label">—</span>
+            </div>
+            <div class="controls">
+                <div class="length-control">
+                    <div class="length-header">
+                        <label for="length-slider">Password Length</label>
+                        <span class="length-value" id="length-value">16</span>
+                    </div>
+                    <input type="range" id="length-slider" min="4" max="64" value="16" class="range-slider">
+                    <div class="length-range"><span>4</span><span>64</span></div>
+                </div>
+                <div class="options">
+                    <label class="option-item">
+                        <span class="option-label"><i class="fas fa-font"></i> Uppercase (A-Z)</span>
+                        <input type="checkbox" id="opt-uppercase" checked>
+                        <span class="toggle"></span>
+                    </label>
+                    <label class="option-item">
+                        <span class="option-label"><i class="fas fa-font fa-sm"></i> Lowercase (a-z)</span>
+                        <input type="checkbox" id="opt-lowercase" checked>
+                        <span class="toggle"></span>
+                    </label>
+                    <label class="option-item">
+                        <span class="option-label"><i class="fas fa-hashtag"></i> Numbers (0-9)</span>
+                        <input type="checkbox" id="opt-numbers" checked>
+                        <span class="toggle"></span>
+                    </label>
+                    <label class="option-item">
+                        <span class="option-label"><i class="fas fa-asterisk"></i> Symbols (!@#$)</span>
+                        <input type="checkbox" id="opt-symbols" checked>
+                        <span class="toggle"></span>
+                    </label>
+                </div>
+                <button class="generate-btn" id="generate-btn">
+                    <i class="fas fa-sync-alt"></i> Generate Password
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

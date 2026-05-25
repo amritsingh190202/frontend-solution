@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recipe Detail Page - Spicy Thai Basil Chicken with ingredients and step-by-step instructions">
+    <title>Recipe Page - Thai Basil Chicken</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <img src="https://picsum.photos/1200/600" alt="Thai Basil Chicken" class="hero-image">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <span class="recipe-category">Asian Cuisine</span>
+                <h1 class="recipe-title">Spicy Thai Basil Chicken</h1>
+                <p class="recipe-tagline">A bold, aromatic stir-fry that comes together in under 30 minutes</p>
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>25 min</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>4 servings</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-fire"></i>
+                        <span>Medium</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-star"></i>
+                        <span>4.8 (204)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="recipe-content">
+        <div class="content-grid">
+            <!-- Left Column: Ingredients -->
+            <aside class="ingredients-section">
+                <div class="section-card">
+                    <h2><i class="fas fa-list"></i> Ingredients</h2>
+                    <div class="servings-control">
+                        <button class="serving-btn" id="decrease-servings">-</button>
+                        <span id="servings-count">4 servings</span>
+                        <button class="serving-btn" id="increase-servings">+</button>
+                    </div>
+                    <ul class="ingredient-list" id="ingredient-list">
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-1">
+                            <label for="ing-1"><span class="amount">500g</span> chicken thigh, minced</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-2">
+                            <label for="ing-2"><span class="amount">4</span> cloves garlic, minced</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-3">
+                            <label for="ing-3"><span class="amount">6</span> Thai chili peppers</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-4">
+                            <label for="ing-4"><span class="amount">2 tbsp</span> soy sauce</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-5">
+                            <label for="ing-5"><span class="amount">1 tbsp</span> oyster sauce</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-6">
+                            <label for="ing-6"><span class="amount">1 tbsp</span> fish sauce</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-7">
+                            <label for="ing-7"><span class="amount">1 tsp</span> sugar</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-8">
+                            <label for="ing-8"><span class="amount">2 cups</span> Thai holy basil leaves</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-9">
+                            <label for="ing-9"><span class="amount">2 tbsp</span> vegetable oil</label>
+                        </li>
+                        <li class="ingredient-item">
+                            <input type="checkbox" id="ing-10">
+                            <label for="ing-10"><span class="amount">4</span> fried eggs (for topping)</label>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nutritional Info -->
+                <div class="section-card nutrition-card">
+                    <h2><i class="fas fa-chart-pie"></i> Nutrition per Serving</h2>
+                    <div class="nutrition-grid">
+                        <div class="nutrition-item">
+                            <span class="nutrition-value">385</span>
+                            <span class="nutrition-label">Calories</span>
+                            <div class="nutrition-bar"><div class="bar-fill" style="width: 48%; --bar-color: #ff6584"></div></div>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-value">32g</span>
+                            <span class="nutrition-label">Protein</span>
+                            <div class="nutrition-bar"><div class="bar-fill" style="width: 64%; --bar-color: #6c63ff"></div></div>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-value">12g</span>
+                            <span class="nutrition-label">Carbs</span>
+                            <div class="nutrition-bar"><div class="bar-fill" style="width: 15%; --bar-color: #4ade80"></div></div>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-value">18g</span>
+                            <span class="nutrition-label">Fat</span>
+                            <div class="nutrition-bar"><div class="bar-fill" style="width: 28%; --bar-color: #fbbf24"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Instructions -->
+            <section class="instructions-section">
+                <div class="section-card">
+                    <h2><i class="fas fa-book-open"></i> Instructions</h2>
+                    <ol class="steps-list" id="steps-list">
+                        <li class="step-item" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Prepare the Sauce</h3>
+                                <p>In a small bowl, mix together the soy sauce, oyster sauce, fish sauce, and sugar. Stir until the sugar dissolves completely. Set aside.</p>
+                            </div>
+                        </li>
+                        <li class="step-item" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Heat the Wok</h3>
+                                <p>Heat vegetable oil in a wok or large skillet over high heat until the oil begins to shimmer. The wok should be very hot — this is key for the characteristic smoky flavor.</p>
+                            </div>
+                        </li>
+                        <li class="step-item" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Cook Aromatics</h3>
+                                <p>Add the minced garlic and Thai chilies to the hot wok. Stir-fry for about 30 seconds until fragrant. Be careful not to burn the garlic.</p>
+                            </div>
+                        </li>
+                        <li class="step-item" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Cook the Chicken</h3>
+                                <p>Add the minced chicken and break it apart with your spatula. Cook for 5-7 minutes, stirring frequently, until the chicken is cooked through and slightly browned.</p>
+                            </div>
+                        </li>
+                        <li class="step-item" data-step="5">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>Add the Sauce</h3>
+                                <p>Pour the prepared sauce mixture over the chicken. Toss everything together and cook for another 1-2 minutes until the sauce is well incorporated.</p>
+                            </div>
+                        </li>
+                        <li class="step-item" data-step="6">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h3>Add Basil & Serve</h3>
+                                <p>Remove the wok from heat and immediately toss in the Thai basil leaves. The residual heat will wilt them perfectly. Serve over steamed jasmine rice with a fried egg on top.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="section-card tips-card">
+                    <h2><i class="fas fa-lightbulb"></i> Chef's Tips</h2>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <i class="fas fa-fire-alt"></i>
+                            <p><strong>High heat is essential</strong> — the wok should be smoking before adding ingredients for authentic "wok hei" flavor.</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-leaf"></i>
+                            <p><strong>Holy basil vs. Thai basil</strong> — Holy basil (krapao) has a peppery flavor; Thai basil is sweeter. Both work, but holy basil is traditional.</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-pepper-hot"></i>
+                            <p><strong>Adjust the heat</strong> — Use fewer chilies for mild, or add bird's eye chilies for an authentic Thai heat level.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
